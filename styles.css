@@ -1,0 +1,327 @@
+/* ==========================================================================
+   Save Our Wildlife — Conservation Field Dossier
+   ========================================================================== */
+
+:root {
+  --color-paper: #f4ecd8;
+  --color-ink: #1a1612;
+  --color-brass: #8b6f3f;
+  --color-stamp: #a8321f;
+  --color-hairline: rgba(26, 22, 18, 0.2);
+
+  --font-display: 'Georgia', 'Times New Roman', serif;
+  --font-mono: 'Courier New', 'Courier', monospace;
+
+  --container-max: 1100px;
+  --side-padding: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* --------------------------------------------------------------------------
+   Reset & base
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(rgba(26, 22, 18, 0.05) 1px, transparent 1px),
+    radial-gradient(rgba(26, 22, 18, 0.04) 1px, transparent 1px);
+  background-size: 3px 3px, 7px 7px;
+  background-position: 0 0, 1px 2px;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  line-height: 1.6;
+  box-shadow:
+    inset 0 0 0 1px rgba(26, 22, 18, 0.05),
+    inset 0 0 60px rgba(26, 22, 18, 0.18);
+  min-height: 100vh;
+  animation: grain-shift 9s steps(8) infinite;
+}
+
+@keyframes grain-shift {
+  0%   { background-position: 0 0, 1px 2px; }
+  50%  { background-position: 2px 1px, 0 0; }
+  100% { background-position: 0 0, 1px 2px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font: inherit;
+}
+
+/* --------------------------------------------------------------------------
+   Skip link
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.85rem;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: 0.5rem;
+  top: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Focus visibility
+   -------------------------------------------------------------------------- */
+
+a:focus-visible,
+button:focus-visible,
+video:focus-visible {
+  outline: 2px solid var(--color-stamp);
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Page shell
+   -------------------------------------------------------------------------- */
+
+.page {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--side-padding);
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.dossier-header {
+  position: relative;
+  padding: 2.5rem 0 2rem;
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  margin: 0 0 0.75rem;
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: 1.05;
+  margin: 0 0 1rem;
+  color: var(--color-ink);
+  display: inline-block;
+  border-bottom: 3px dotted var(--color-brass);
+  padding-bottom: 0.35rem;
+}
+
+.deck {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  max-width: 42rem;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.stamp {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.75rem;
+  color: var(--color-stamp);
+  border: 2px solid var(--color-stamp);
+  padding: 0.5rem 1rem;
+  display: inline-block;
+  transform: rotate(-8deg);
+  opacity: 0.85;
+  margin-top: 1.5rem;
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Body layout — asymmetric editorial grid
+   -------------------------------------------------------------------------- */
+
+.dossier-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 2rem 0;
+}
+
+.dossier-main {
+  min-width: 0;
+}
+
+/* Field rail — collapses to top strip on mobile */
+.field-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-brass);
+  border-top: 1px solid var(--color-hairline);
+  border-bottom: 1px solid var(--color-hairline);
+  padding: 0.75rem 0;
+  order: -1;
+}
+
+.field-rail span:nth-child(odd) {
+  color: var(--color-ink);
+  opacity: 0.55;
+}
+
+/* --------------------------------------------------------------------------
+   Video figure
+   -------------------------------------------------------------------------- */
+
+.video-frame {
+  margin: 0 0 1.5rem;
+}
+
+.video-frame.is-hidden {
+  display: none;
+}
+
+#wildlifeVideo {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background-color: var(--color-ink);
+  border-radius: 4px;
+}
+
+figcaption {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-caps: small-caps;
+  color: var(--color-brass);
+  border-top: 1px solid var(--color-hairline);
+  padding-top: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   Description
+   -------------------------------------------------------------------------- */
+
+.dossier-description {
+  max-width: 38rem;
+  margin: 0 0 2rem;
+}
+
+/* --------------------------------------------------------------------------
+   Toggle button — typewriter key / stamp
+   -------------------------------------------------------------------------- */
+
+#toggleBtn {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--color-ink);
+  border: 2px solid var(--color-ink);
+  padding: 0.85rem 1.5rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#toggleBtn:hover {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.dossier-footer {
+  border-top: 1px solid var(--color-hairline);
+  padding: 1.5rem 0 2.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--color-brass);
+}
+
+.dossier-footer p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Breakpoints
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 640px) {
+  .stamp {
+    position: absolute;
+    top: 2.5rem;
+    right: 0;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dossier-body {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .dossier-main {
+    flex: 1;
+    order: 0;
+  }
+
+  .field-rail {
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 11rem;
+    border-top: none;
+    border-bottom: none;
+    border-left: 1px solid var(--color-hairline);
+    padding: 0 0 0 1.5rem;
+    order: 1;
+  }
+
+  .video-frame {
+    margin-left: -1.5rem;
+  }
+}
